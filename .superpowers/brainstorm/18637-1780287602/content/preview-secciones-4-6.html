@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0D1117; --bg-surface: #161B22; --bg-elevated: #21262D;
+    --bg-border: #30363D; --text-primary: #F0F6FC; --text-secondary: #8B949E;
+    --text-muted: #484F58; --accent: #D4A017; --accent-subtle: #2D2006;
+    --accent-text: #FFC947; --success: #3FB950; --success-bg: #0D2818;
+    --info: #58A6FF; --info-bg: #0D1B2E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Geist', system-ui, sans-serif; line-height: 1.6; }
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  hr { border: none; border-top: 1px solid var(--bg-border); }
+  .section-tag {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent-text); background: var(--accent-subtle);
+    border: 1px solid var(--accent); padding: 3px 10px; border-radius: 4px; margin-bottom: 1.5rem;
+  }
+  .section-h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.75rem;
+  }
+  .section-sub { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; max-width: 560px; margin-bottom: 2.5rem; }
+
+  /* ENTREGABLES */
+  .entregables-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 2rem; }
+  .entregable-card {
+    background: var(--bg-surface); border: 1px solid var(--bg-border);
+    border-left: 3px solid var(--accent); padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0; transition: box-shadow 0.2s;
+  }
+  .entregable-card:hover { box-shadow: 0 4px 20px rgba(212,160,23,0.08); }
+  .entregable-card .check { color: var(--success); font-size: 0.8rem; margin-bottom: 0.3rem; font-family: 'JetBrains Mono', monospace; }
+  .entregable-card h3 { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.2rem; }
+  .entregable-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
+  .roadmap-block {
+    background: var(--bg-surface); border: 1px solid var(--bg-border);
+    border-radius: 10px; padding: 1.25rem 1.5rem;
+  }
+  .roadmap-block .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem;
+  }
+  .roadmap-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .roadmap-item {
+    font-size: 0.75rem; color: var(--text-secondary);
+    background: var(--bg-elevated); border: 1px solid var(--bg-border);
+    padding: 0.25rem 0.6rem; border-radius: 20px;
+  }
+
+  /* CRONOGRAMA */
+  .fases { display: flex; flex-direction: column; gap: 0; }
+  .fase {
+    display: grid; grid-template-columns: 140px 1fr 80px;
+    gap: 1.5rem; align-items: start; padding: 1.25rem 0;
+    border-bottom: 1px solid var(--bg-border);
+  }
+  .fase:last-child { border-bottom: none; }
+  .fase-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase;
+    padding-top: 0.15rem;
+  }
+  .fase h3 { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; }
+  .fase p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55; }
+  .fase-dur {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    color: var(--accent-text); text-align: right; padding-top: 0.15rem; white-space: nowrap;
+  }
+  .fase-active .fase-num { color: var(--accent-text); }
+  .nota-plazo {
+    margin-top: 1.5rem; background: var(--info-bg); border: 1px solid var(--info);
+    border-radius: 8px; padding: 0.875rem 1.25rem; font-size: 0.82rem;
+    color: var(--info); line-height: 1.6;
+  }
+
+  /* INVERSIÓN */
+  .inversion-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .incluye-lista { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .incluye-item { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: var(--text-secondary); }
+  .incluye-item span { color: var(--success); font-size: 0.75rem; margin-top: 0.15rem; flex-shrink: 0; }
+  .precio-card {
+    background: var(--bg-surface); border: 1px solid var(--bg-border);
+    border-top: 3px solid var(--accent); border-radius: 0 0 12px 12px;
+    padding: 2rem; position: sticky; top: 2rem;
+  }
+  .precio-label { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .precio-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 2.2rem; font-weight: 700;
+    color: var(--accent-text); letter-spacing: -0.02em; line-height: 1;
+  }
+  .precio-moneda { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--text-muted); margin-left: 0.3rem; }
+  .precio-tipo { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem; font-family: 'JetBrains Mono', monospace; }
+  .pago-badge {
+    margin-top: 1.25rem; background: var(--success-bg); border: 1px solid var(--success);
+    border-radius: 6px; padding: 0.6rem 0.875rem;
+  }
+  .pago-badge p { font-size: 0.78rem; color: var(--success); line-height: 1.5; }
+  .infra-nota {
+    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--bg-border);
+    font-size: 0.75rem; color: var(--text-muted); line-height: 1.6;
+  }
+  .infra-nota strong { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+
+<!-- ====== ENTREGABLES ====== -->
+<section>
+  <p class="section-tag">Etapa 1 — Alcance</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-bottom: 2.5rem;">
+    <h2 class="section-h2">Qué se entrega<br>en esta etapa</h2>
+    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; padding-top: 0.5rem;">
+      Todo lo necesario para salir a producción con una presencia profesional y sólida. Sin funcionalidades incompletas ni compromisos que no se puedan cumplir.
+    </p>
+  </div>
+
+  <div class="entregables-grid">
+    <div class="entregable-card">
+      <p class="check">✓ incluido</p>
+      <h3>Dominio + hosting</h3>
+      <p>Registro del dominio (1 año) y contratación del hosting. Titularidad y accesos a nombre tuyo.</p>
+    </div>
+    <div class="entregable-card">
+      <p class="check">✓ incluido</p>
+      <h3>Correos corporativos</h3>
+      <p>Configuración de casillas de correo corporativas. Cantidad a definir en relevamiento.</p>
+    </div>
+    <div class="entregable-card">
+      <p class="check">✓ incluido</p>
+      <h3>Diseño responsive</h3>
+      <p>Se ve y funciona bien en computadora y celular. Diseño visual alineado a tu identidad de marca.</p>
+    </div>
+    <div class="entregable-card">
+      <p class="check">✓ incluido</p>
+      <h3>Home institucional</h3>
+      <p>Página principal que presenta la empresa, las verticales y genera confianza desde el primer click.</p>
+    </div>
+    <div class="entregable-card">
+      <p class="check">✓ incluido</p>
+      <h3>Portfolio de proyectos</h3>
+      <p>Sección Proyectos con las 4 verticales y fichas individuales por proyecto. Contenido estático, fácil de actualizar.</p>
+    </div>
+    <div class="entregable-card">
+      <p class="check">✓ incluido</p>
+      <h3>Páginas de soporte</h3>
+      <p>Servicios, Insights / Novedades, Atención al Público y Contacto.</p>
+    </div>
+    <div class="entregable-card">
+      <p class="check">✓ incluido</p>
+      <h3>Formularios</h3>
+      <p>Contacto con anti-spam y "Presentar Proyecto" — ambos envían por correo, sin login.</p>
+    </div>
+    <div class="entregable-card">
+      <p class="check">✓ incluido</p>
+      <h3>SEO + SSL + redes</h3>
+      <p>Optimización básica on-page, certificado de seguridad y enlaces a redes sociales.</p>
+    </div>
+  </div>
+
+  <div class="roadmap-block">
+    <p class="label">Etapas siguientes — a cotizar por separado</p>
+    <div class="roadmap-items">
+      <span class="roadmap-item">Login + sistema de roles</span>
+      <span class="roadmap-item">Área privada de inversores</span>
+      <span class="roadmap-item">Dashboard + favoritos</span>
+      <span class="roadmap-item">Flujo "Presentar Proyecto" con seguimiento</span>
+      <span class="roadmap-item">Data Room (documentos confidenciales)</span>
+      <span class="roadmap-item">Integraciones CRM / firma digital</span>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ====== CRONOGRAMA ====== -->
+<section>
+  <p class="section-tag">Cronograma</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-bottom: 2.5rem;">
+    <h2 class="section-h2">De la idea<br>al sitio en vivo</h2>
+    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; padding-top: 0.5rem;">
+      El plazo final depende principalmente de la entrega de contenidos. Con los textos e imágenes listos en tiempo y forma, el proyecto corre sin fricciones.
+    </p>
+  </div>
+
+  <div style="background: var(--bg-surface); border: 1px solid var(--bg-border); border-radius: 12px; padding: 0.25rem 1.5rem;">
+    <div class="fases">
+      <div class="fase fase-active">
+        <p class="fase-num">Fase 0</p>
+        <div>
+          <h3>Relevamiento + brief final</h3>
+          <p>Cuestionario detallado, definición de identidad de marca, lista completa de páginas y contenidos.</p>
+        </div>
+        <p class="fase-dur">1 sem.</p>
+      </div>
+      <div class="fase">
+        <p class="fase-num">Fase 1</p>
+        <div>
+          <h3>Diseño y aprobación visual</h3>
+          <p>Maquetas de las páginas principales. Revisión y ajustes hasta aprobación.</p>
+        </div>
+        <p class="fase-dur">1–2 sem.</p>
+      </div>
+      <div class="fase">
+        <p class="fase-num">Fase 2</p>
+        <div>
+          <h3>Desarrollo e integración</h3>
+          <p>Construcción del sitio, formularios, SEO técnico y configuración de hosting y correos.</p>
+        </div>
+        <p class="fase-dur">2–3 sem.</p>
+      </div>
+      <div class="fase">
+        <p class="fase-num">Fase 3</p>
+        <div>
+          <h3>Carga de contenidos + revisiones</h3>
+          <p>Carga del lote de contenidos provisto por el cliente. Ronda de revisiones y ajustes finales.</p>
+        </div>
+        <p class="fase-dur">1 sem.</p>
+      </div>
+      <div class="fase">
+        <p class="fase-num">Fase 4</p>
+        <div>
+          <h3>Testing + entrega + capacitación</h3>
+          <p>Pruebas en distintos dispositivos y browsers. Entrega de accesos y documentación básica.</p>
+        </div>
+        <p class="fase-dur">1 sem.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nota-plazo">
+    ℹ La entrega de textos e imágenes en un único lote define el inicio de la Fase 3. Demoras en la provisión de contenidos afectan el plazo de entrega final.
+  </div>
+</section>
+
+<hr>
+
+<!-- ====== INVERSIÓN ====== -->
+<section>
+  <p class="section-tag">Inversión</p>
+  <h2 class="section-h2" style="margin-bottom: 2.5rem;">Lo que estás<br>contratando</h2>
+
+  <div class="inversion-wrap">
+    <!-- LEFT: value list -->
+    <div>
+      <div class="incluye-lista">
+        <div class="incluye-item"><span>✓</span> Dominio + hosting configurados y a tu nombre</div>
+        <div class="incluye-item"><span>✓</span> Correos corporativos operativos</div>
+        <div class="incluye-item"><span>✓</span> Diseño visual responsive y a medida</div>
+        <div class="incluye-item"><span>✓</span> Home + 4 verticales + fichas de proyectos</div>
+        <div class="incluye-item"><span>✓</span> Páginas de Servicios, Insights, Contacto, Atención</div>
+        <div class="incluye-item"><span>✓</span> Formularios de contacto y captación</div>
+        <div class="incluye-item"><span>✓</span> SEO on-page + SSL + redes sociales</div>
+        <div class="incluye-item"><span>✓</span> Carga inicial de contenidos (un lote)</div>
+        <div class="incluye-item"><span>✓</span> Base técnica lista para las etapas siguientes</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: price card -->
+    <div class="precio-card">
+      <p class="precio-label">Inversión total</p>
+      <div style="margin-bottom: 1.25rem;">
+        <span class="precio-badge">$550.000</span><span class="precio-moneda">ARS</span>
+        <p class="precio-tipo">Desarrollo Etapa 1 · Pago único</p>
+      </div>
+
+      <div class="pago-badge">
+        <p>✓ <strong>Forma de pago sugerida</strong><br>50% al iniciar · 50% contra entrega</p>
+      </div>
+
+      <div class="infra-nota">
+        <strong>Dominio + hosting + correos:</strong> costo anual recurrente a cargo tuyo — quedan bajo tu nombre y control. El valor varía según el proveedor que elijas; lo gestionamos juntos durante el relevamiento.
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

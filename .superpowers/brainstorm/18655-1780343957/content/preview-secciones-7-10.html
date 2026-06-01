@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0D1117; --bg-surface: #161B22; --bg-elevated: #21262D;
+    --bg-border: #30363D; --text-primary: #F0F6FC; --text-secondary: #8B949E;
+    --text-muted: #484F58; --accent: #D4A017; --accent-subtle: #2D2006;
+    --accent-text: #FFC947; --success: #3FB950; --success-bg: #0D2818;
+    --info: #58A6FF; --info-bg: #0D1B2E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Geist', system-ui, sans-serif; line-height: 1.6; }
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  hr { border: none; border-top: 1px solid var(--bg-border); }
+  .section-tag {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent-text); background: var(--accent-subtle);
+    border: 1px solid var(--accent); padding: 3px 10px; border-radius: 4px; margin-bottom: 1.5rem;
+  }
+  .section-h2 { font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+
+  /* PROCESO */
+  .proceso-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+  .proceso-step {
+    background: var(--bg-surface); border: 1px solid var(--bg-border);
+    border-radius: 10px; padding: 1.25rem;
+    position: relative; overflow: hidden;
+  }
+  .proceso-step::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--accent);
+  }
+  .proceso-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    color: var(--text-muted); margin-bottom: 0.6rem;
+  }
+  .proceso-step h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-primary); }
+  .proceso-step p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+  .proceso-nota {
+    margin-top: 1.5rem; background: var(--bg-surface); border: 1px solid var(--bg-border);
+    border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .proceso-nota p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+  .proceso-nota strong { color: var(--text-primary); }
+
+  /* GARANTÍAS */
+  .garantias-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 2.5rem; }
+  .garantia-card {
+    background: var(--bg-surface); border: 1px solid var(--bg-border);
+    border-radius: 10px; padding: 1.25rem;
+  }
+  .garantia-icon { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .garantia-card h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .garantia-card p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55; }
+  .garantia-card .tag {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem; padding: 2px 7px; border-radius: 3px;
+    background: var(--success-bg); color: var(--success);
+    border: 1px solid var(--success); margin-bottom: 0.6rem;
+  }
+
+  /* CTA */
+  .cta-inner {
+    background: var(--bg-surface); border: 1px solid var(--bg-border);
+    border-top: 3px solid var(--accent); border-radius: 0 0 16px 16px;
+    padding: 3rem; text-align: center; margin-top: 2.5rem;
+  }
+  .cta-inner h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .cta-inner p { color: var(--text-secondary); font-size: 0.95rem; max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; }
+  .cta-buttons { display: flex; flex-direction: column; gap: 0.75rem; max-width: 360px; margin: 0 auto 2rem; }
+  .btn-primary {
+    background: var(--accent); color: #0D1117; font-weight: 700;
+    padding: 0.875rem 1.5rem; border-radius: 8px; border: none;
+    font-size: 0.9rem; cursor: pointer; text-decoration: none; display: block;
+    font-family: 'Geist', sans-serif; letter-spacing: -0.01em;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    background: transparent; color: var(--text-secondary);
+    padding: 0.75rem 1.5rem; border-radius: 8px;
+    border: 1px solid var(--bg-border); font-size: 0.85rem;
+    cursor: pointer; text-decoration: none; display: block;
+    font-family: 'Geist', sans-serif; transition: border-color 0.15s, color 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+  .cta-validez {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    color: var(--text-muted); letter-spacing: 0.08em;
+  }
+  .contact-row {
+    display: flex; justify-content: center; gap: 1.5rem;
+    margin-top: 1.5rem; flex-wrap: wrap;
+  }
+  .contact-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--text-secondary); }
+  .contact-item span { font-size: 0.9rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg-surface); border-top: 1px solid var(--bg-border);
+    padding: 2.5rem 2rem;
+  }
+  .footer-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-brand { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
+  .footer-brand span { color: var(--accent-text); }
+  .footer-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--text-muted); text-align: right; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<!-- ====== PROCESO DE TRABAJO ====== -->
+<section>
+  <p class="section-tag">Cómo trabajamos</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+    <h2 class="section-h2">Sin sorpresas,<br>sin demoras<br><span style="color: var(--accent-text);">sin letra chica</span></h2>
+    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; padding-top: 0.5rem;">
+      El proyecto avanza por fases con aprobación explícita en cada etapa. No se desarrolla nada que no haya sido acordado — y cada entregable tiene un criterio claro de "listo".
+    </p>
+  </div>
+
+  <div class="proceso-grid">
+    <div class="proceso-step">
+      <p class="proceso-num">01 — Relevamiento</p>
+      <h3>Empezamos con preguntas, no con código</h3>
+      <p>Un cuestionario breve pero completo define el alcance fino, la identidad visual y los contenidos antes de escribir una sola línea.</p>
+    </div>
+    <div class="proceso-step">
+      <p class="proceso-num">02 — Diseño primero</p>
+      <h3>Ves el sitio antes de que exista</h3>
+      <p>Maquetas visuales para aprobación antes del desarrollo. Lo que aprobás es lo que se construye — sin interpretaciones.</p>
+    </div>
+    <div class="proceso-step">
+      <p class="proceso-num">03 — Iteraciones incluidas</p>
+      <h3>Espacio para ajustar sin drama</h3>
+      <p>Cada fase incluye rondas de revisión. El feedback concreto se implementa rápido; los cambios de scope se presupuestan aparte.</p>
+    </div>
+  </div>
+
+  <div class="proceso-nota">
+    <div>
+      <p><strong>Lo que necesito de tu parte:</strong> textos e imágenes en un único lote y en formato editable, un interlocutor con poder de decisión, y feedback dentro de 48h en cada etapa de revisión.</p>
+    </div>
+    <div>
+      <p><strong>Canal de comunicación:</strong> WhatsApp para el día a día, email para acuerdos formales y entregas. Respuesta garantizada en el mismo día hábil.</p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ====== GARANTÍAS ====== -->
+<section>
+  <p class="section-tag">Qué incluye</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+    <h2 class="section-h2">Lo que queda<br>en tus manos<br><span style="color: var(--accent-text);">para siempre</span></h2>
+    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; padding-top: 0.5rem;">
+      El sitio, el dominio y el hosting son tuyos desde el día uno. No dependés de mí para que tu presencia web funcione.
+    </p>
+  </div>
+
+  <div class="garantias-grid">
+    <div class="garantia-card">
+      <span class="tag">INCLUIDO</span>
+      <div class="garantia-icon">🔁</div>
+      <h3>2 rondas de revisión en diseño</h3>
+      <p>Dos ciclos de ajustes sobre las maquetas visuales antes de pasar al desarrollo. Suficiente para afinar cada detalle.</p>
+    </div>
+    <div class="garantia-card">
+      <span class="tag">INCLUIDO</span>
+      <div class="garantia-icon">🔧</div>
+      <h3>30 días de soporte post-entrega</h3>
+      <p>Un mes de soporte sin costo para resolver bugs, ajustes menores y dudas sobre el uso del sitio.</p>
+    </div>
+    <div class="garantia-card">
+      <span class="tag">INCLUIDO</span>
+      <div class="garantia-icon">🔑</div>
+      <h3>Todos los accesos son tuyos</h3>
+      <p>Dominio, hosting, correos y panel de administración a nombre tuyo. Si el día de mañana cambiás de proveedor, te llevás todo.</p>
+    </div>
+    <div class="garantia-card">
+      <span class="tag">INCLUIDO</span>
+      <div class="garantia-icon">🧱</div>
+      <h3>Base lista para las etapas siguientes</h3>
+      <p>El código y la estructura se diseñan pensando en la integración con el sistema de roles, el dashboard y el data room de las próximas etapas.</p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ====== CTA ====== -->
+<section>
+  <p class="section-tag">Próximo paso</p>
+  <div class="cta-inner">
+    <h2>¿Arrancamos<br>esta semana?</h2>
+    <p>
+      El primer paso es una charla corta para revisar el cuestionario de relevamiento. Con eso cerramos el alcance fino, confirmamos los plazos y comenzamos.
+    </p>
+
+    <div class="cta-buttons">
+      <a href="https://wa.me/5493512482981?text=Hola%20Pedro%2C%20vi%20tu%20propuesta%20para%20el%20sitio%20de%20Javier%20Diaz%20y%20quiero%20avanzar." class="btn-primary">
+        Escribime por WhatsApp →
+      </a>
+      <a href="mailto:berecibarpedro23@gmail.com?subject=Propuesta%20sitio%20web%20%E2%80%94%20Javier%20Diaz" class="btn-secondary">
+        Enviar email
+      </a>
+      <a href="https://www.linkedin.com/in/pedro-berecibar" class="btn-secondary" target="_blank">
+        LinkedIn
+      </a>
+    </div>
+
+    <p class="cta-validez">PROPUESTA VÁLIDA POR 30 DÍAS · MAYO 2026</p>
+
+    <div class="contact-row">
+      <span class="contact-item"><span>📱</span> 3512482981</span>
+      <span class="contact-item"><span>✉</span> berecibarpedro23@gmail.com</span>
+      <span class="contact-item"><span>💼</span> linkedin.com/in/pedro-berecibar</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand">Pedro Berecibar <span>Studio</span></p>
+      <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Desarrollo web · Buenos Aires, Argentina</p>
+    </div>
+    <div class="footer-meta">
+      <p>Propuesta para Javier Diaz</p>
+      <p>Etapa 1 — Sitio institucional + portfolio</p>
+      <p>Mayo 2026 · Validez 30 días</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

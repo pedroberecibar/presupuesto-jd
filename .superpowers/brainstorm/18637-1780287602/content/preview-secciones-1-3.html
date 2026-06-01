@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0D1117;
+    --bg-surface: #161B22;
+    --bg-elevated: #21262D;
+    --bg-border: #30363D;
+    --text-primary: #F0F6FC;
+    --text-secondary: #8B949E;
+    --text-muted: #484F58;
+    --accent: #D4A017;
+    --accent-subtle: #2D2006;
+    --accent-text: #FFC947;
+    --success: #3FB950;
+    --info: #58A6FF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Geist', system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .divider { border: none; border-top: 1px solid var(--bg-border); margin: 0; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 4rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 1rem 0 1.25rem;
+  }
+  .hero-sub {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 400px;
+  }
+  .hero-firma {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--bg-border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .vertical-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--bg-border);
+    border-left: 3px solid var(--accent);
+    padding: 0.875rem 1rem;
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .vertical-card:hover {
+    background: var(--bg-elevated);
+    border-left-color: var(--accent-text);
+  }
+  .vertical-icon { font-size: 1.1rem; }
+  .vertical-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .verticals-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+  .verticals-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  /* PROBLEMA */
+  .problema-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .problema-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--bg-border);
+    border-left: 3px solid #58A6FF;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 10px 10px 0;
+  }
+  .problema-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+  .problema-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+  }
+  .problema-card p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* SOLUCIÓN */
+  .solucion-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 3.5rem;
+  }
+  .solucion-intro h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .solucion-intro p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  .solucion-highlight {
+    background: var(--accent-subtle);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.875rem 1.25rem;
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--accent-text);
+    line-height: 1.6;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    background: var(--bg-surface);
+    border: 1px solid var(--bg-border);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+  .timeline-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+  .timeline-track::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    height: 2px;
+    background: var(--bg-border);
+    z-index: 0;
+  }
+  .timeline-step { text-align: center; position: relative; z-index: 1; }
+  .timeline-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin: 0 auto 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .timeline-dot.active {
+    background: var(--accent);
+    color: var(--bg-primary);
+    box-shadow: 0 0 16px rgba(212,160,23,0.4);
+  }
+  .timeline-dot.inactive {
+    background: var(--bg-elevated);
+    border: 1px solid var(--bg-border);
+    color: var(--text-muted);
+  }
+  .timeline-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-step.active .timeline-title { color: var(--text-primary); }
+  .timeline-step:not(.active) .timeline-title { color: var(--text-secondary); }
+  .timeline-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.5rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-top: 0.25rem;
+  }
+  .badge-active {
+    background: var(--accent-subtle);
+    color: var(--accent-text);
+    border: 1px solid var(--accent);
+  }
+  .badge-next {
+    color: var(--text-muted);
+    font-size: 0.55rem;
+  }
+  .timeline-step:nth-child(2) { opacity: 0.6; }
+  .timeline-step:nth-child(3) { opacity: 0.45; }
+  .timeline-step:nth-child(4) { opacity: 0.3; }
+
+  .section-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    background: var(--accent-subtle);
+    border: 1px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<div style="background: var(--bg-primary); border-bottom: 1px solid var(--bg-border);">
+  <div class="hero">
+    <div class="hero-inner">
+      <!-- LEFT -->
+      <div>
+        <p class="label">Propuesta de proyecto · Mayo 2026</p>
+        <h1>
+          Presencia web<br>
+          que trabaja<br>
+          <span style="color: var(--accent-text);">por vos</span>
+        </h1>
+        <p class="hero-sub">
+          Tu plataforma de proyectos de inversión empieza con una base sólida — diseñada para escalar hacia el sistema completo que tenés en mente.
+        </p>
+        <div class="hero-firma">
+          Pedro Berecibar Studio · Para Javier Diaz
+        </div>
+      </div>
+      <!-- RIGHT: 4 verticales -->
+      <div>
+        <p class="verticals-label">Verticales del portfolio</p>
+        <div class="verticals-grid">
+          <div class="vertical-card">
+            <span class="vertical-icon">⚡</span>
+            <span class="vertical-name">Energía</span>
+          </div>
+          <div class="vertical-card">
+            <span class="vertical-icon">⛏</span>
+            <span class="vertical-name">Minería</span>
+          </div>
+          <div class="vertical-card">
+            <span class="vertical-icon">🏢</span>
+            <span class="vertical-name">Real Estate</span>
+          </div>
+          <div class="vertical-card">
+            <span class="vertical-icon">🌾</span>
+            <span class="vertical-name">Agro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ====== PROBLEMA ====== -->
+<section>
+  <p class="section-tag">El contexto</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+    <div>
+      <h2 style="font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;">
+        Sin presencia web,<br>la oportunidad<br>
+        <span style="color: var(--accent-text);">no te encuentra</span>
+      </h2>
+    </div>
+    <div>
+      <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75;">
+        En el sector inversiones, la credibilidad se construye antes del primer contacto. Tu presencia online es el primer filtro que aplican los inversores — antes de agendar una reunión.
+      </p>
+    </div>
+  </div>
+
+  <div class="problema-grid">
+    <div class="problema-card">
+      <p class="problema-num">01</p>
+      <h3>Los inversores te buscan online antes de reunirse — y no encuentran nada</h3>
+      <p>Una búsqueda en Google sin resultados genera desconfianza. El sitio no es un lujo, es el primer apretón de manos.</p>
+    </div>
+    <div class="problema-card">
+      <p class="problema-num">02</p>
+      <h3>Cuatro verticales sin un hub común dispersan la narrativa de marca</h3>
+      <p>Energía, Minería, Real Estate y Agro son activos poderosos. Sin una presencia unificada, ese valor no se comunica como debería.</p>
+    </div>
+    <div class="problema-card">
+      <p class="problema-num">03</p>
+      <h3>Las funciones avanzadas requieren una base bien construida — empezar mal cuesta el doble</h3>
+      <p>El área de inversores, el data room y el sistema de roles que tenés en mente exigen una arquitectura pensada desde el principio.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ====== SOLUCIÓN ====== -->
+<section>
+  <p class="section-tag">La solución</p>
+  <div class="solucion-intro">
+    <div>
+      <h2 style="font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;">
+        No es solo<br>un sitio web.<br>
+        <span style="color: var(--accent-text);">Es la arquitectura<br>del sistema completo.</span>
+      </h2>
+    </div>
+    <div>
+      <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75;">
+        La Etapa 1 establece la identidad digital, el portfolio de proyectos y los canales de contacto. Pero más importante: sienta las bases técnicas y de diseño sobre las que se construirán el área privada de inversores, el sistema de roles y el data room — sin reescribir nada.
+      </p>
+      <div class="solucion-highlight">
+        Cada etapa se integra de forma nativa con la anterior. No es retrofitting — es construcción incremental sobre una base sólida.
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <p class="timeline-label">Roadmap del proyecto completo</p>
+    <div class="timeline-track">
+      <div class="timeline-step active">
+        <div class="timeline-dot active">1</div>
+        <p class="timeline-title">Sitio institucional<br>+ portfolio</p>
+        <span class="timeline-badge badge-active">ESTA PROPUESTA</span>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot inactive">2</div>
+        <p class="timeline-title">Auth + sistema<br>de roles</p>
+        <span class="timeline-badge badge-next">A cotizar</span>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot inactive">3</div>
+        <p class="timeline-title">Dashboard +<br>área inversores</p>
+        <span class="timeline-badge badge-next">Roadmap</span>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot inactive">4</div>
+        <p class="timeline-title">Data Room<br>+ auditoría</p>
+        <span class="timeline-badge badge-next">A definir</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
