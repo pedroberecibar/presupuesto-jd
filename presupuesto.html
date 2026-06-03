@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Propuesta — Javier Diaz</title>
+  <title>Propuesta Pedro Berecibar Studio | Javier Diaz</title>
+  <meta name="description" content="Propuesta comercial de Pedro Berecibar Studio para Javier Diaz — sitio corporativo con portfolio de proyectos de inversión en energía, minería, real estate y agro.">
+  <meta property="og:title" content="Propuesta Pedro Berecibar Studio | Javier Diaz">
+  <meta property="og:description" content="Sitio corporativo + portfolio de proyectos de inversión. Etapa 1 de 4 — base arquitectónica para data room, área inversores y dashboard.">
 
   <!-- Tailwind CSS 4 -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,7 +42,7 @@
 
     * { box-sizing: border-box; }
     html { background-color: var(--bg-primary); color: var(--text-primary); }
-    body { font-family: var(--font-display); margin: 0; }
+    body { font-family: var(--font-display); margin: 0; line-height: 1.7; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
     .fade-in {
@@ -50,6 +53,305 @@
     .fade-in.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 58% 42%;
+      min-height: 100vh;
+      align-items: center;
+      gap: 4rem;
+      padding: 5rem 5rem 5rem 5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 4rem 1.5rem;
+        gap: 3rem;
+        min-height: auto;
+      }
+    }
+
+    /* Vertical cards */
+    .vertical-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--bg-border);
+      border-left: 2px solid var(--bg-border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.4rem;
+      transition: border-left-color 0.2s ease, background 0.2s ease;
+      cursor: default;
+    }
+    .vertical-card:hover {
+      border-left-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    /* Section label */
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Numbered friction blocks */
+    .friction-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      opacity: 0.7;
+      min-width: 3.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Timeline */
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      top: 2.25rem;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: var(--bg-border);
+      z-index: 0;
+    }
+
+    @media (max-width: 768px) {
+      .timeline-track {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .timeline-track::before { display: none; }
+    }
+
+    .timeline-step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 0.75rem;
+    }
+
+    .timeline-dot {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+      border: 1px solid var(--bg-border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+    }
+
+    .timeline-dot.active {
+      background: var(--accent-subtle);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Entregables grid */
+    .entregables-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .entregables-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .entregable-card {
+      background: var(--bg-surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.25rem 1.5rem;
+      transition: box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .entregable-card:hover {
+      background: var(--bg-elevated);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    }
+
+    /* Proceso steps */
+    .proceso-step-number {
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      opacity: 0.55;
+    }
+
+    /* Garantias cards — asymmetric layout */
+    .garantias-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .garantias-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .garantia-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--bg-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .garantia-card:hover {
+      border-color: var(--bg-elevated);
+    }
+
+    .garantia-symbol {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #0D1117;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Cronograma timeline — horizontal */
+    .crono-track {
+      display: flex;
+      gap: 0;
+      position: relative;
+    }
+
+    .crono-track::before {
+      content: '';
+      position: absolute;
+      top: 1.25rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      height: 1px;
+      background: var(--bg-border);
+    }
+
+    @media (max-width: 768px) {
+      .crono-track { flex-direction: column; gap: 0; }
+      .crono-track::before { display: none; }
+    }
+
+    .crono-step {
+      flex: 1;
+      padding: 0 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .crono-num {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.875rem;
+    }
+
+    /* Precio badge inline */
+    .precio-inline {
+      font-family: var(--font-mono);
+      background: var(--accent-subtle);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Section separator */
+    .section-sep {
+      border: none;
+      border-top: 1px solid var(--bg-border);
+      margin: 0;
+    }
+
+    /* Link subtle */
+    .link-subtle {
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .link-subtle:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--bg-border);
+    }
+
+    /* Sobre el estudio — grid responsive */
+    @media (max-width: 640px) {
+      .sobre-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* Check item */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      padding: 0.5rem 0;
+    }
+
+    .check-icon {
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 0.22rem;
+      flex-shrink: 0;
     }
   </style>
 
@@ -69,35 +371,840 @@
 
 <body style="background: var(--bg-primary);">
 
-  <!-- SECCIÓN 1: HERO -->
-  <!-- TODO: diseñar -->
+  <!-- Navbar -->
+  <nav style="
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--bg-border);
+    padding: 0 2.5rem;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  ">
+    <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--text-primary); letter-spacing: -0.01em;">Pedro Berecibar Studio</span>
+    <span style="font-family: var(--font-display); font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase;">Propuesta &middot; Jun 2026</span>
+  </nav>
 
-  <!-- SECCIÓN 2: EL PROBLEMA -->
-  <!-- TODO -->
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 1: HERO                                              -->
+  <!-- ============================================================ -->
+  <section style="position: relative; overflow: hidden; border-bottom: 1px solid var(--bg-border);">
 
-  <!-- SECCIÓN 3: LA SOLUCIÓN -->
-  <!-- TODO -->
+    <!-- Imagen de fondo con overlay oscuro -->
+    <div style="
+      position: absolute; inset: 0;
+      background-image: url('./docs/images/Hero — Fondo principal.png');
+      background-size: cover; background-position: center;
+    ">
+      <div style="position: absolute; inset: 0; background: rgba(13,17,23,0.84);"></div>
+    </div>
 
-  <!-- SECCIÓN 4: ENTREGABLES -->
-  <!-- TODO -->
+    <div class="hero-grid" style="position: relative; z-index: 1;">
 
-  <!-- SECCIÓN 5: CRONOGRAMA -->
-  <!-- TODO -->
+      <!-- Columna izquierda -->
+      <div class="fade-in" style="display: flex; flex-direction: column; gap: 2rem;">
 
-  <!-- SECCIÓN 6: INVERSIÓN -->
-  <!-- TODO -->
+        <div>
+          <span style="
+            display: inline-block;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            background: var(--bg-surface);
+            border: 1px solid var(--bg-border);
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+          ">Propuesta Comercial &middot; Junio 2026</span>
 
-  <!-- SECCIÓN 7: PROCESO DE TRABAJO -->
-  <!-- TODO -->
+          <h1 style="
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            color: var(--text-primary);
+            margin: 0 0 1.25rem 0;
+          ">Presencia web<br>que trabaja<br>por vos.</h1>
 
-  <!-- SECCIÓN 8: GARANTÍAS -->
-  <!-- TODO -->
+          <p style="
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            max-width: 480px;
+            margin: 0 0 2rem 0;
+          ">Un sitio diseñado para que inversores, socios y clientes encuentren lo que necesitan — y tomen acción.</p>
+        </div>
 
-  <!-- SECCIÓN 9: CTA -->
-  <!-- TODO -->
 
-  <!-- SECCIÓN 10: FOOTER -->
-  <!-- TODO -->
+      </div>
+
+      <!-- Columna derecha — vertical cards apiladas -->
+      <div class="fade-in" style="display: flex; flex-direction: column; gap: 0.625rem; transition-delay: 0.1s;">
+
+        <p style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.5rem 0.25rem; font-weight: 500;">Verticales de inversión</p>
+
+        <div class="vertical-card">
+          <div style="display: flex; align-items: baseline; gap: 0.75rem;">
+            <span style="font-size: 1rem; line-height: 1;">⚡</span>
+            <div>
+              <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.2rem;">Energía</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Proyectos de generación y distribución</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vertical-card">
+          <div style="display: flex; align-items: baseline; gap: 0.75rem;">
+            <span style="font-size: 1rem; line-height: 1;">⛏</span>
+            <div>
+              <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.2rem;">Minería</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Exploración y desarrollo de recursos</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vertical-card">
+          <div style="display: flex; align-items: baseline; gap: 0.75rem;">
+            <span style="font-size: 1rem; line-height: 1;">🏗</span>
+            <div>
+              <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.2rem;">Real Estate</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Desarrollos inmobiliarios e infraestructura</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vertical-card">
+          <div style="display: flex; align-items: baseline; gap: 0.75rem;">
+            <span style="font-size: 1rem; line-height: 1;">🌾</span>
+            <div>
+              <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.2rem;">Agro</div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Inversiones en el sector agroalimentario</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-sep">
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 2: EL PROBLEMA                                       -->
+  <!-- ============================================================ -->
+  <section style="padding: 7rem 2rem; background: var(--bg-primary);">
+    <div style="max-width: 800px; margin: 0 auto;">
+
+      <div class="fade-in">
+        <p class="section-label">El contexto</p>
+        <h2 style="
+          font-size: clamp(1.75rem, 4vw, 3rem);
+          font-weight: 600;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          color: var(--text-primary);
+          margin: 0 0 3.5rem 0;
+          max-width: 680px;
+        ">Sin presencia digital, el negocio no existe para quien importa.</h2>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 3rem;">
+
+        <div class="fade-in" style="display: flex; gap: 2rem; align-items: flex-start; transition-delay: 0.05s;">
+          <span class="friction-number">1</span>
+          <div style="padding-top: 0.5rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.5rem 0;">Los inversores buscan online primero</h3>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.975rem;">Sin un sitio profesional, la primera impresión la da Google. Y si no aparecés, otro lo hace.</p>
+          </div>
+        </div>
+
+        <div style="height: 1px; background: var(--bg-border); opacity: 0.5;"></div>
+
+        <div class="fade-in" style="display: flex; gap: 2rem; align-items: flex-start; transition-delay: 0.1s;">
+          <span class="friction-number">2</span>
+          <div style="padding-top: 0.5rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.5rem 0;">Un holding con cuatro verticales sin presencia unificada transmite fragmentación, no escala</h3>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.975rem;">Energía, minería, real estate y agro son negocios con el mismo dueño. Sin un punto de entrada único, cada vertical pierde la fuerza del conjunto.</p>
+          </div>
+        </div>
+
+        <div style="height: 1px; background: var(--bg-border); opacity: 0.5;"></div>
+
+        <div class="fade-in" style="display: flex; gap: 2rem; align-items: flex-start; transition-delay: 0.15s;">
+          <span class="friction-number">3</span>
+          <div style="padding-top: 0.5rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.5rem 0;">La base técnica de hoy define el costo de mañana</h3>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.975rem;">Construir sobre una arquitectura improvisada significa rehacer todo cuando el negocio crezca.</p>
+          </div>
+        </div>
+
+        <div style="height: 1px; background: var(--bg-border); opacity: 0.5;"></div>
+
+        <div class="fade-in" style="display: flex; gap: 2rem; align-items: flex-start; transition-delay: 0.2s;">
+          <span class="friction-number">4</span>
+          <div style="padding-top: 0.5rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.5rem 0;">Los inversores necesitan un data room — y hoy no existe</h3>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.975rem;">A medida que el negocio crece, los socios y fondos van a pedir documentación, NDAs y acceso controlado. La Etapa 1 es donde se construye esa base.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-sep">
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 3: LA SOLUCIÓN                                       -->
+  <!-- ============================================================ -->
+  <section style="padding: 7rem 2rem; background: var(--bg-surface);">
+    <div style="max-width: 1100px; margin: 0 auto;">
+
+      <div class="fade-in" style="max-width: 680px; margin-bottom: 3.5rem;">
+        <p class="section-label">La propuesta</p>
+        <h2 style="
+          font-size: clamp(1.75rem, 4vw, 3rem);
+          font-weight: 600;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          color: var(--text-primary);
+          margin: 0 0 1.25rem 0;
+        ">La Etapa 1 no es solo un sitio web — es la arquitectura del sistema completo.</h2>
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.7; margin: 0;">Cada decisión técnica de esta primera etapa está tomada pensando en lo que viene: el área de inversores, el data room, los roles y permisos. No como un sitio que se migra después, sino como la base sobre la que se construye.</p>
+      </div>
+
+      <!-- Imagen descriptiva -->
+      <div class="fade-in" style="
+        margin-bottom: 3.5rem;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--bg-border);
+        height: 320px;
+        position: relative;
+        background: var(--bg-elevated);
+        transition-delay: 0.05s;
+      ">
+        <img
+          src="./docs/images/La Solución — Arquitectura del sistema (variante).png"
+          alt="Arquitectura del sistema"
+          style="width: 100%; height: 100%; object-fit: cover; opacity: 0.55;"
+        />
+        <div style="
+          position: absolute; inset: 0;
+          background: linear-gradient(to top, rgba(13,17,23,0.75) 0%, transparent 55%);
+          display: flex; align-items: flex-end; padding: 1.5rem;
+        ">
+          <span style="font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase;">Imagen descriptiva — arquitectura del sistema</span>
+        </div>
+      </div>
+
+      <!-- Timeline horizontal 4 etapas -->
+      <div class="fade-in timeline-track" style="transition-delay: 0.1s;">
+
+        <!-- Etapa 1 — ACTIVA -->
+        <div class="timeline-step">
+          <div class="timeline-dot active">E1</div>
+          <div style="
+            background: var(--accent-subtle);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.1rem;
+            width: 100%;
+          ">
+            <div style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); font-weight: 600; margin-bottom: 0.4rem;">Hoy</div>
+            <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">Sitio corporativo</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary);">Portfolio de proyectos</div>
+          </div>
+        </div>
+
+        <!-- Etapa 2 -->
+        <div class="timeline-step" style="opacity: 0.65;">
+          <div class="timeline-dot">E2</div>
+          <div style="
+            background: var(--bg-primary);
+            border: 1px solid var(--bg-border);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.1rem;
+            width: 100%;
+          ">
+            <div style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 0.4rem;">Etapa 2</div>
+            <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.25rem;">Área inversores</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Sistema de roles</div>
+          </div>
+        </div>
+
+        <!-- Etapa 3 -->
+        <div class="timeline-step" style="opacity: 0.45;">
+          <div class="timeline-dot">E3</div>
+          <div style="
+            background: var(--bg-primary);
+            border: 1px solid var(--bg-border);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.1rem;
+            width: 100%;
+          ">
+            <div style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 0.4rem;">Etapa 3</div>
+            <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.25rem;">Data room</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Documentos confidenciales</div>
+          </div>
+        </div>
+
+        <!-- Etapa 4 -->
+        <div class="timeline-step" style="opacity: 0.3;">
+          <div class="timeline-dot">E4</div>
+          <div style="
+            background: var(--bg-primary);
+            border: 1px solid var(--bg-border);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.1rem;
+            width: 100%;
+          ">
+            <div style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 0.4rem;">Etapa 4</div>
+            <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.25rem;">Dashboard</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Integraciones</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-sep">
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 4: ENTREGABLES                                       -->
+  <!-- ============================================================ -->
+  <section style="padding: 7rem 2rem; background: var(--bg-primary);">
+    <div style="max-width: 1100px; margin: 0 auto;">
+
+      <div class="fade-in" style="margin-bottom: 3rem;">
+        <p class="section-label">Etapa 1</p>
+        <h2 style="
+          font-size: clamp(1.75rem, 4vw, 3rem);
+          font-weight: 600;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          color: var(--text-primary);
+          margin: 0;
+        ">Qué incluye esta propuesta</h2>
+      </div>
+
+      <div class="entregables-grid fade-in" style="transition-delay: 0.08s;">
+
+        <div class="entregable-card">
+          <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.4rem 0;">Home institucional responsive</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">Presentación del estudio y las verticales de inversión</p>
+        </div>
+
+        <div class="entregable-card">
+          <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.4rem 0;">Portfolio de proyectos</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">4 verticales con fichas estáticas: Energía, Minería, Real Estate, Agro</p>
+        </div>
+
+        <div class="entregable-card">
+          <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.4rem 0;">Página de Servicios</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">Descripción de los servicios ofrecidos</p>
+        </div>
+
+        <div class="entregable-card">
+          <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.4rem 0;">Insights y Novedades</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">Sección editorial con actualizaciones del sector</p>
+        </div>
+
+        <div class="entregable-card">
+          <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.4rem 0;">Atención al Público / FAQ</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">Preguntas frecuentes y canales de contacto</p>
+        </div>
+
+        <div class="entregable-card">
+          <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.4rem 0;">Formulario de Contacto</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">Con protección anti-spam básica</p>
+        </div>
+
+        <div class="entregable-card">
+          <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.4rem 0;">"Presentar Proyecto"</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">Página de captación para interesados en invertir</p>
+        </div>
+
+        <div class="entregable-card">
+          <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.4rem 0;">SEO técnico + SSL + correos corporativos</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">Títulos, metas, Open Graph, sitemap XML, robots.txt y velocidad (PageSpeed 80+). Hasta 5 cuentas @dominio con Zoho Mail o Google Workspace.</p>
+        </div>
+
+      </div>
+
+      <!-- Stack técnico -->
+      <div class="fade-in" style="margin-top: 2rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; transition-delay: 0.15s;">
+        <span style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 500;">Stack:</span>
+        <span style="font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-surface); border: 1px solid var(--bg-border); padding: 0.25rem 0.7rem; border-radius: var(--radius-sm);">Laravel + Livewire</span>
+        <span style="font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-surface); border: 1px solid var(--bg-border); padding: 0.25rem 0.7rem; border-radius: var(--radius-sm);">MySQL</span>
+        <span style="font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-surface); border: 1px solid var(--bg-border); padding: 0.25rem 0.7rem; border-radius: var(--radius-sm);">Tailwind CSS</span>
+        <span style="font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-surface); border: 1px solid var(--bg-border); padding: 0.25rem 0.7rem; border-radius: var(--radius-sm);">VPS dedicado</span>
+        <span style="font-size: 0.72rem; color: var(--text-muted); margin-left: 0.25rem;">— arquitectura nativa para Etapas 2–4</span>
+      </div>
+
+      <!-- Lo que viene -->
+      <div class="fade-in" style="margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--bg-border); transition-delay: 0.12s;">
+        <p style="font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; margin: 0 0 1.25rem 0;">En las próximas etapas</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.625rem;">
+          <span style="font-size: 0.82rem; color: var(--text-muted); background: var(--bg-surface); border: 1px solid var(--bg-border); padding: 0.35rem 0.8rem; border-radius: var(--radius-sm);">Área privada para inversores con acceso por roles</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted); background: var(--bg-surface); border: 1px solid var(--bg-border); padding: 0.35rem 0.8rem; border-radius: var(--radius-sm);">Data room con documentos confidenciales y NDAs</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted); background: var(--bg-surface); border: 1px solid var(--bg-border); padding: 0.35rem 0.8rem; border-radius: var(--radius-sm);">Dashboard de seguimiento de proyectos</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted); background: var(--bg-surface); border: 1px solid var(--bg-border); padding: 0.35rem 0.8rem; border-radius: var(--radius-sm);">Integraciones con sistemas de gestión</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-sep">
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 5: CRONOGRAMA                                        -->
+  <!-- ============================================================ -->
+  <section style="padding: 7rem 2rem; background: var(--bg-surface);">
+    <div style="max-width: 1100px; margin: 0 auto;">
+
+      <div class="fade-in" style="margin-bottom: 3.5rem;">
+        <p class="section-label">Tiempos</p>
+        <h2 style="
+          font-size: clamp(1.75rem, 4vw, 3rem);
+          font-weight: 600;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          color: var(--text-primary);
+          margin: 0;
+        ">De esta semana a julio</h2>
+      </div>
+
+      <div class="fade-in" style="margin-top: -2rem; margin-bottom: 3.5rem; transition-delay: 0.04s;">
+        <p style="font-size: 0.975rem; color: var(--text-secondary); margin: 0; line-height: 1.7;">Si arrancamos esta semana, el sitio estaría <strong style="color: var(--text-primary);">listo entre el 7 y el 28 de julio</strong> — la diferencia depende de la velocidad de aprobación en diseño.</p>
+      </div>
+
+      <div class="fade-in crono-track" style="transition-delay: 0.08s;">
+
+        <!-- Fase 1 — destacada -->
+        <div class="crono-step">
+          <div class="crono-num" style="background: var(--accent-subtle); border: 1px solid var(--accent); color: var(--accent-text);">1</div>
+          <div style="background: var(--accent-subtle); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1.1rem 1.25rem;">
+            <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem;">Relevamiento</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; line-height: 1.5;">Formulario + call para entender el proyecto y los objetivos</div>
+            <div style="font-size: 0.72rem; color: var(--accent-text); font-weight: 500;">1 semana</div>
+          </div>
+        </div>
+
+        <div class="crono-step">
+          <div class="crono-num" style="background: var(--bg-primary); border: 1px solid var(--bg-border); color: var(--text-muted);">2</div>
+          <div style="background: var(--bg-primary); border: 1px solid var(--bg-border); border-radius: var(--radius-md); padding: 1.1rem 1.25rem;">
+            <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem;">Diseño</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; line-height: 1.5;">Propuesta visual, mockups y aprobación del cliente</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">1&ndash;2 semanas <span style="color: var(--accent-text);">*</span></div>
+          </div>
+        </div>
+
+        <div class="crono-step">
+          <div class="crono-num" style="background: var(--bg-primary); border: 1px solid var(--bg-border); color: var(--text-muted);">3</div>
+          <div style="background: var(--bg-primary); border: 1px solid var(--bg-border); border-radius: var(--radius-md); padding: 1.1rem 1.25rem;">
+            <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem;">Desarrollo</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; line-height: 1.5;">Implementación del diseño aprobado</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">2&ndash;3 semanas</div>
+          </div>
+        </div>
+
+        <div class="crono-step">
+          <div class="crono-num" style="background: var(--bg-primary); border: 1px solid var(--bg-border); color: var(--text-muted);">4</div>
+          <div style="background: var(--bg-primary); border: 1px solid var(--bg-border); border-radius: var(--radius-md); padding: 1.1rem 1.25rem;">
+            <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem;">Contenidos</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; line-height: 1.5;">Carga de textos, imágenes y revisión del cliente</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">1 semana</div>
+          </div>
+        </div>
+
+        <div class="crono-step">
+          <div class="crono-num" style="background: var(--bg-primary); border: 1px solid var(--bg-border); color: var(--text-muted);">5</div>
+          <div style="background: var(--bg-primary); border: 1px solid var(--bg-border); border-radius: var(--radius-md); padding: 1.1rem 1.25rem;">
+            <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem;">Entrega</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; line-height: 1.5;">Testing, ajustes finales y acceso completo al cliente</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">3&ndash;5 días</div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="fade-in" style="margin-top: 1.5rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; transition-delay: 0.15s;"><span style="color: var(--accent-text);">*</span> El plazo de diseño depende de la velocidad de feedback del cliente. Feedback en 48hs = diseño aprobado en una semana.</p>
+
+    </div>
+  </section>
+
+  <hr class="section-sep">
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 6: INVERSIÓN                                         -->
+  <!-- ============================================================ -->
+  <section style="padding: 7rem 2rem; background: var(--bg-primary);">
+    <div style="max-width: 900px; margin: 0 auto;">
+
+      <div class="fade-in" style="margin-bottom: 3rem;">
+        <p class="section-label">Inversión</p>
+        <h2 style="
+          font-size: clamp(1.75rem, 4vw, 3rem);
+          font-weight: 600;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          color: var(--text-primary);
+          margin: 0;
+        ">Por qué vale la inversión</h2>
+      </div>
+
+      <div class="fade-in" style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3.5rem; transition-delay: 0.06s;">
+
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+          <div style="min-width: 2.5rem; height: 2.5rem; background: var(--accent-subtle); border: 1px solid var(--accent); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span style="color: var(--accent-text); font-size: 0.9rem; font-weight: 700;">01</span>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.35rem 0;">Diseño artesanal, no un template</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.65;">Una agencia tradicional cobra el doble o el triple por entregar un WordPress con un tema comprado. Acá el diseño es a medida — y el código también.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+          <div style="min-width: 2.5rem; height: 2.5rem; background: var(--accent-subtle); border: 1px solid var(--accent); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span style="color: var(--accent-text); font-size: 0.9rem; font-weight: 700;">02</span>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.35rem 0;">Un activo digital que trabaja solo</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.65;">Un sitio bien hecho genera credibilidad las 24 horas. Cada inversión que se presente, cada socio que busque información — siempre encuentran un lugar profesional.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+          <div style="min-width: 2.5rem; height: 2.5rem; background: var(--accent-subtle); border: 1px solid var(--accent); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span style="color: var(--accent-text); font-size: 0.9rem; font-weight: 700;">03</span>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.35rem 0;">Base para el sistema completo — sin rehacer nada</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.65;">El stack (Laravel + Livewire) está elegido para que las Etapas 2, 3 y 4 se agreguen sin migrar ni reescribir. El costo de no hacerlo bien hoy es mayor en el futuro.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Card de precio -->
+      <div class="fade-in" style="
+        margin-left: auto;
+        max-width: 480px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--bg-border);
+        border-radius: var(--radius-lg);
+        padding: 2.25rem 2.5rem;
+        transition-delay: 0.1s;
+      ">
+        <p style="font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; margin: 0 0 0.75rem 0;">Desarrollo &middot; Pago único</p>
+
+        <div style="font-family: var(--font-mono); font-size: 2.75rem; font-weight: 600; color: var(--accent-text); letter-spacing: -0.02em; line-height: 1; margin-bottom: 0.35rem;">$750.000 ARS</div>
+        <div style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; letter-spacing: 0.02em;">≈ USD 600 al tipo de cambio actual</div>
+
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0 0 1.25rem 0; line-height: 1.6;">Dominio y hosting se contratan aparte — costo recurrente anual a cargo del cliente</p>
+
+        <div style="padding-top: 1.25rem; border-top: 1px solid var(--bg-border);">
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0; font-weight: 500;">50% al inicio &nbsp;&middot;&nbsp; 50% contra entrega</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-sep">
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 7: PROCESO DE TRABAJO                                -->
+  <!-- ============================================================ -->
+  <section style="padding: 7rem 2rem; background: var(--bg-surface);">
+    <div style="max-width: 1000px; margin: 0 auto;">
+
+      <div class="fade-in" style="margin-bottom: 3.5rem;">
+        <p class="section-label">Cómo trabajamos</p>
+        <h2 style="
+          font-size: clamp(1.75rem, 4vw, 3rem);
+          font-weight: 600;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          color: var(--text-primary);
+          margin: 0;
+        ">Cómo nos comunicamos</h2>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 3.5rem;">
+
+        <div class="fade-in" style="display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; transition-delay: 0.05s;">
+          <span class="proceso-step-number">→</span>
+          <div style="padding-top: 0.75rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.6rem 0;">WhatsApp para lo rápido, email para lo formal</h3>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.975rem; line-height: 1.7; max-width: 600px;">El canal principal es WhatsApp. Comentarios de diseño, decisiones de contenido, dudas — todo por ahí. El contrato y las entregas formales van por email.</p>
+          </div>
+        </div>
+
+        <div class="fade-in" style="display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; transition-delay: 0.1s;">
+          <span class="proceso-step-number">→</span>
+          <div style="padding-top: 0.75rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.6rem 0;">Update semanal, sin que tengas que preguntar</h3>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.975rem; line-height: 1.7; max-width: 600px;">Cada viernes te mando un resumen breve: qué avanzó, qué sigue, si hay algo que necesito de tu lado. Nunca vas a estar en la oscuridad sobre el estado del proyecto.</p>
+          </div>
+        </div>
+
+        <div class="fade-in" style="display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; transition-delay: 0.15s;">
+          <span class="proceso-step-number">→</span>
+          <div style="padding-top: 0.75rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.6rem 0;">Decisiones rápidas, sin reuniones innecesarias</h3>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.975rem; line-height: 1.7; max-width: 600px;">Las preguntas de diseño te las mando con opciones concretas — A o B — para que puedas responder en 2 minutos. Si algo necesita una llamada, la coordinamos rápido.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Imagen de equipo -->
+      <div class="fade-in" style="
+        margin: 3rem 0 0 0;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--bg-border);
+        height: 280px;
+        position: relative;
+        background: var(--bg-elevated);
+        transition-delay: 0.18s;
+      ">
+        <img
+          src="./docs/images/Proceso de Trabajo — Foto de equipo.png"
+          alt="Proceso de trabajo colaborativo"
+          style="width: 100%; height: 100%; object-fit: cover; opacity: 0.5;"
+        />
+        <div style="
+          position: absolute; inset: 0;
+          background: linear-gradient(to top, rgba(13,17,23,0.7) 0%, transparent 55%);
+          display: flex; align-items: flex-end; padding: 1.5rem;
+        ">
+          <span style="font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase;">Imagen de equipo / colaboración</span>
+        </div>
+      </div>
+
+      <!-- Nota al pie -->
+      <div class="fade-in" style="
+        margin-top: 2rem;
+        padding: 1.25rem 1.5rem;
+        background: var(--bg-primary);
+        border: 1px solid var(--bg-border);
+        border-radius: var(--radius-md);
+        transition-delay: 0.2s;
+      ">
+        <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0; line-height: 1.65;">
+          <span style="color: var(--text-muted); font-weight: 500;">Para arrancar necesitamos:</span> textos definitivos, imágenes y logos en alta resolución. Sin estos materiales el proyecto no puede comenzar.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-sep">
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 8: GARANTÍAS                                         -->
+  <!-- ============================================================ -->
+  <section style="padding: 7rem 2rem; background: var(--bg-primary);">
+    <div style="max-width: 1000px; margin: 0 auto;">
+
+      <div class="fade-in" style="margin-bottom: 3rem;">
+        <p class="section-label">Lo que garantizamos</p>
+        <h2 style="
+          font-size: clamp(1.75rem, 4vw, 3rem);
+          font-weight: 600;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          color: var(--text-primary);
+          margin: 0;
+        ">El resultado es lo que acordamos</h2>
+      </div>
+
+      <!-- Grid asimétrico: 2 columnas distintas -->
+      <div class="fade-in garantias-grid" style="transition-delay: 0.08s;">
+
+        <!-- Card grande — fila 1, col 1 -->
+        <div class="garantia-card" style="border-left: 3px solid var(--accent);">
+          <span class="garantia-symbol" style="color: var(--accent-text);">&#x25CE;</span>
+          <h3 style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.6rem 0;">El resultado final es el que acordamos</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.65;">Incluye hasta 3 rondas de revisión en diseño y 1 ronda en desarrollo. Si algo no representa el brief original, lo resolvemos dentro de ese marco.</p>
+        </div>
+
+        <!-- Card pequeña — fila 1, col 2 -->
+        <div class="garantia-card">
+          <span class="garantia-symbol" style="color: var(--text-secondary);">&#x23F1;</span>
+          <h3 style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.6rem 0;">30 días de soporte técnico post-entrega</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.65;">Corrección de bugs y ajustes menores de contenido. No incluye nuevas funcionalidades. Garantía de funcionamiento en Chrome, Safari, Firefox y Edge — desktop y mobile.</p>
+        </div>
+
+        <!-- Card pequeña — fila 2, col 1 -->
+        <div class="garantia-card">
+          <span class="garantia-symbol" style="color: var(--text-secondary);">&#x1F511;</span>
+          <h3 style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.6rem 0;">Acceso completo a todo</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.65;">El código, el dominio y el hosting son tuyos. Sin dependencias ni cláusulas de exclusividad.</p>
+        </div>
+
+        <!-- Card grande — fila 2, col 2 -->
+        <div class="garantia-card" style="border-left: 3px solid var(--accent); grid-column: 2;">
+          <span class="garantia-symbol" style="color: var(--accent-text);">&#x25B3;</span>
+          <h3 style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.6rem 0;">La base para lo que viene</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.65;">Cada etapa siguiente se construye sobre esta sin rehacer nada. La arquitectura está pensada para escalar.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-sep">
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 8.5: SOBRE EL ESTUDIO                                -->
+  <!-- ============================================================ -->
+  <section style="padding: 7rem 2rem; background: var(--bg-surface);">
+    <div style="max-width: 900px; margin: 0 auto;">
+
+      <div class="fade-in" style="margin-bottom: 3rem;">
+        <p class="section-label">Quién lo hace</p>
+        <h2 style="
+          font-size: clamp(1.75rem, 4vw, 3rem);
+          font-weight: 600;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          color: var(--text-primary);
+          margin: 0;
+        ">Pedro Berecibar Studio</h2>
+      </div>
+
+      <div class="fade-in sobre-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; transition-delay: 0.06s;">
+
+        <div style="
+          background: var(--bg-primary);
+          border: 1px solid var(--bg-border);
+          border-radius: var(--radius-lg);
+          padding: 2rem;
+        ">
+          <p style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; margin: 0 0 1rem 0;">Enfoque</p>
+          <p style="font-size: 0.975rem; color: var(--text-secondary); margin: 0; line-height: 1.75;">Diseño y desarrollo de sitios web para empresas que necesitan presencia profesional y escalable. Trabajo directo sin intermediarios — desde el diseño hasta el deploy.</p>
+        </div>
+
+        <div style="
+          background: var(--bg-primary);
+          border: 1px solid var(--bg-border);
+          border-radius: var(--radius-lg);
+          padding: 2rem;
+        ">
+          <p style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; margin: 0 0 1rem 0;">Stack y experiencia</p>
+          <p style="font-size: 0.975rem; color: var(--text-secondary); margin: 0; line-height: 1.75;">Especialización en Laravel, Livewire y diseño de interfaces. Proyectos en sectores de finanzas, real estate y servicios profesionales.</p>
+        </div>
+
+      </div>
+
+      <div class="fade-in" style="
+        margin-top: 1.5rem;
+        padding: 1.25rem 1.5rem;
+        background: var(--bg-primary);
+        border: 1px solid var(--bg-border);
+        border-radius: var(--radius-md);
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+        transition-delay: 0.1s;
+      ">
+        <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0; line-height: 1.65;">Trabajos anteriores disponibles bajo solicitud.</p>
+        <a href="mailto:berecibarpedro23@gmail.com" style="
+          font-size: 0.82rem; color: var(--accent-text); text-decoration: none;
+          border: 1px solid var(--accent); padding: 0.35rem 0.9rem; border-radius: var(--radius-sm);
+          transition: background 0.15s;
+        " onmouseover="this.style.background='var(--accent-subtle)'" onmouseout="this.style.background='transparent'">Solicitar portfolio →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-sep">
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 9: CTA                                               -->
+  <!-- ============================================================ -->
+  <section style="padding: 9rem 2rem; background: var(--bg-surface); text-align: center;">
+    <div style="max-width: 640px; margin: 0 auto;" class="fade-in">
+
+      <!-- Foto de cierre -->
+      <div style="
+        width: 96px; height: 96px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto 2.25rem auto;
+        border: 2px solid var(--accent);
+        background: var(--bg-elevated);
+      ">
+        <img
+          src="./docs/images/CTA — Foto de cierre.png"
+          alt="Pedro Berecibar"
+          style="width: 100%; height: 100%; object-fit: cover; opacity: 0.88;"
+        />
+      </div>
+
+      <h2 style="
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        color: var(--text-primary);
+        margin: 0 0 1.25rem 0;
+      ">¿Arrancamos esta semana?</h2>
+
+      <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; margin: 0 0 2.75rem 0;">El primer paso es simple: escribime por WhatsApp. En menos de 24 horas te cuento cómo arrancaríamos y qué necesito de tu lado para empezar.</p>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem;">
+        <a
+          href="https://wa.me/543512482981?text=Hola%20Pedro%2C%20vi%20tu%20propuesta%20y%20quiero%20hablar%20del%20proyecto"
+          class="cta-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="font-size: 1.05rem;"
+        >Escribime por WhatsApp &rarr;</a>
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Sin formularios largos ni reuniones innecesarias.</span>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem;">
+        <a href="mailto:berecibarpedro23@gmail.com" class="link-subtle" style="font-size: 0.9rem;">berecibarpedro23@gmail.com</a>
+        <span style="color: var(--bg-border);">·</span>
+        <a href="https://linkedin.com/in/pedro-berecibar" class="link-subtle" style="font-size: 0.9rem;" target="_blank" rel="noopener noreferrer">linkedin.com/in/pedro-berecibar</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECCIÓN 10: FOOTER                                           -->
+  <!-- ============================================================ -->
+  <footer style="background: var(--bg-surface); border-top: 1px solid var(--bg-border); padding: 3rem 2rem;">
+    <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
+
+      <p style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.4rem 0;">Pedro Berecibar Studio</p>
+      <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 0.35rem 0;">Propuesta para Javier Diaz &middot; Junio 2026</p>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0 0 1.5rem 0;">Válida por 30 días desde la fecha de envío</p>
+
+      <div style="display: flex; align-items: center; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+        <a href="mailto:berecibarpedro23@gmail.com" class="link-subtle" style="font-size: 0.82rem;">berecibarpedro23@gmail.com</a>
+        <span style="color: var(--bg-border); font-size: 0.75rem;">·</span>
+        <a href="https://wa.me/543512482981" class="link-subtle" style="font-size: 0.82rem;" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <span style="color: var(--bg-border); font-size: 0.75rem;">·</span>
+        <a href="https://linkedin.com/in/pedro-berecibar" class="link-subtle" style="font-size: 0.82rem;" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+
+      <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">Presupuesto generado el 2 de junio de 2026</p>
+
+    </div>
+  </footer>
 
   <script>
     const observer = new IntersectionObserver((entries) => {
